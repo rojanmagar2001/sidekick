@@ -3026,7 +3026,7 @@
     {
       "id": "root",
       "parent": null,
-      "title": "super-board pack",
+      "title": "sidekick pack",
       "caption": "Two ways in. Ideas start at /grill-me or /wayfinder; bugs and errors start at /super-collect. Both meet at /to-spec and /to-tickets, then the ticket count picks the route. The tools on the right run on their own.",
       "nodeIds": [
         "grill-me",
