@@ -31,13 +31,13 @@ class Codex:
     """`codex exec` with a bounded permission profile; the answer lands in --output-last-message."""
     name, label = 'codex', 'Codex'
     # Codex run ladders, the one copy: run tier x card complexity -> model.
-    # Mirrors the Claude LADDERS in workflows/super-board-wave.js. gpt-6.1-sol
-    # ties gpt-6-astra on DeepSWE v1.1 (75.2% vs 74.1-74.8%) at a fifth of the
-    # price, so it carries the default; Astra takes hard cards and --high.
+    # Mirrors the Claude LADDERS in workflows/super-board-wave.js. gpt-6.2-sol
+    # costs a quarter of gpt-6.3-astra per token, so it carries the default;
+    # Astra takes hard cards and --high.
     LADDERS = {
-        'low': {'low': 'gpt-6-luna', 'medium': 'gpt-6.1-sol', 'high': 'gpt-6.1-sol'},
-        'medium': {'low': 'gpt-6.1-sol', 'medium': 'gpt-6.1-sol', 'high': 'gpt-6-astra'},
-        'high': {'low': 'gpt-6-astra', 'medium': 'gpt-6-astra', 'high': 'gpt-6-astra'},
+        'low': {'low': 'gpt-6-luna', 'medium': 'gpt-6.2-sol', 'high': 'gpt-6.2-sol'},
+        'medium': {'low': 'gpt-6.2-sol', 'medium': 'gpt-6.2-sol', 'high': 'gpt-6.3-astra'},
+        'high': {'low': 'gpt-6.3-astra', 'medium': 'gpt-6.3-astra', 'high': 'gpt-6.3-astra'},
     }
     capture_stdout = False  # Codex logs go to our stderr; the answer is a file
 

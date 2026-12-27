@@ -78,20 +78,20 @@ while read -r TIER GRADE WANT; do
   lane build --codex --tier "$TIER" ${GRADE:+--complexity "$GRADE"} >"$T/out"
   [ "$(last_model)" = "$WANT" ] || fail "ladder $TIER/$GRADE must pick $WANT, got $(last_model)"
 done <<'CELLS'
-medium low gpt-6.1-sol
-medium medium gpt-6.1-sol
-medium high gpt-6-astra
+medium low gpt-6.2-sol
+medium medium gpt-6.2-sol
+medium high gpt-6.3-astra
 low low gpt-6-luna
-low medium gpt-6.1-sol
-low high gpt-6.1-sol
-high low gpt-6-astra
-high medium gpt-6-astra
-high high gpt-6-astra
+low medium gpt-6.2-sol
+low high gpt-6.2-sol
+high low gpt-6.3-astra
+high medium gpt-6.3-astra
+high high gpt-6.3-astra
 CELLS
 lane qa --codex --tier medium >"$T/out"
-[ "$(last_model)" = gpt-6.1-sol ] || fail 'ungraded default card takes the medium cell'
+[ "$(last_model)" = gpt-6.2-sol ] || fail 'ungraded default card takes the medium cell'
 lane qa --codex --tier low >"$T/out"
-[ "$(last_model)" = gpt-6.1-sol ] || fail 'ungraded --low card takes the medium cell'
+[ "$(last_model)" = gpt-6.2-sol ] || fail 'ungraded --low card takes the medium cell'
 lane build --codex=flag-model --tier high --complexity high >"$T/out"
 [ "$(last_model)" = flag-model ] || fail 'explicit --codex=<model> beats the ladder'
 echo '{"codex":{"model":"config-model"},"verify_commands":["git diff --check"]}' > "$T/config.json"
@@ -99,7 +99,7 @@ lane build --codex --tier low --complexity low >"$T/out"
 [ "$(last_model)" = config-model ] || fail 'codex.model beats the ladder'
 echo '{"codex":{"model":""},"verify_commands":["git diff --check"]}' > "$T/config.json"
 lane build --codex --tier high --complexity low >"$T/out"
-[ "$(last_model)" = gpt-6-astra ] || fail 'empty codex.model leaves the ladder in charge'
+[ "$(last_model)" = gpt-6.3-astra ] || fail 'empty codex.model leaves the ladder in charge'
 RC=0; lane build --codex --tier extreme >"$T/out" || RC=$?
 [ "$RC" -ne 0 ] || fail 'unknown tier must refuse'
 
@@ -118,14 +118,14 @@ assert model(grades[0]) == 'gpt-6-luna'
 card1 = [model(call) for call in calls if call['number'] == 1 and call['lane'] != 'grade']
 assert card1 == ['gpt-6-luna'] * 3, card1          # --low x low on build, qa and review
 card2 = [model(call) for call in calls if call['number'] == 2]
-assert card2 == ['gpt-6.1-sol'], card2              # ungraded Review card: --low medium cell
+assert card2 == ['gpt-6.2-sol'], card2              # ungraded Review card: --low medium cell
 PY
 : > "$SB_CODEX_TEST_LOG"
 SB_CODEX_TEST_GRADE=high wave --codex >"$T/out"
-jq -s -e '[.[] | select(.number == 1 and .lane != "grade") | .args | .[index("-m")+1]] | all(. == "gpt-6-astra")' "$SB_CODEX_TEST_LOG" >/dev/null || fail 'default ladder sends a hard card to astra'
+jq -s -e '[.[] | select(.number == 1 and .lane != "grade") | .args | .[index("-m")+1]] | all(. == "gpt-6.3-astra")' "$SB_CODEX_TEST_LOG" >/dev/null || fail 'default ladder sends a hard card to astra'
 : > "$SB_CODEX_TEST_LOG"
 SB_CODEX_TEST_GRADE_EXIT=1 wave --codex --tier high >"$T/out"
-jq -s -e '[.[] | select(.number == 1 and .lane != "grade") | .args | .[index("-m")+1]] | all(. == "gpt-6-astra")' "$SB_CODEX_TEST_LOG" >/dev/null || fail 'a failed grade falls back to the medium cell'
+jq -s -e '[.[] | select(.number == 1 and .lane != "grade") | .args | .[index("-m")+1]] | all(. == "gpt-6.3-astra")' "$SB_CODEX_TEST_LOG" >/dev/null || fail 'a failed grade falls back to the medium cell'
 : > "$SB_CODEX_TEST_LOG"
 wave --codex=pinned-model >"$T/out"
 jq -s -e 'all(.lane != "grade") and all(.args | .[index("-m")+1] == "pinned-model")' "$SB_CODEX_TEST_LOG" >/dev/null || fail 'a pinned model skips the router and wins every lane'

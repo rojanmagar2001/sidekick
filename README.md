@@ -165,12 +165,14 @@ A cheap router grades each card easy, medium or hard first; the run flag picks t
 
 | Command | Router | Easy card | Medium card | Hard card |
 | --- | --- | --- | --- | --- |
-| `/super-board run` | Haiku 4.5 | Sonnet 5.5 | Opus 5.5 | session model |
-| `/super-board run --low` | Haiku 4.5 | Haiku 4.5 | Sonnet 5.5 | Opus 5.5 |
-| `/super-board run --high` | Sonnet 5.5 | Opus 5.5 | Opus 5.5 | Opus 5.5 |
-| `/super-board run --codex` | gpt-6-luna | gpt-6.1-sol | gpt-6.1-sol | gpt-6-astra |
-| `/super-board run --codex --low` | gpt-6-luna | gpt-6-luna | gpt-6.1-sol | gpt-6.1-sol |
-| `/super-board run --codex --high` | gpt-6-luna | gpt-6-astra | gpt-6-astra | gpt-6-astra |
+| `/super-board run` | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 | session model |
+| `/super-board run --low` | Haiku 5.5 | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 |
+| `/super-board run --high` | Sonnet 5.6 | Opus 5.6 | Opus 5.6 | Opus 5.6 |
+| `/super-board run --codex` | gpt-6-luna | gpt-6.2-sol | gpt-6.2-sol | gpt-6.3-astra |
+| `/super-board run --codex --low` | gpt-6-luna | gpt-6-luna | gpt-6.2-sol | gpt-6.2-sol |
+| `/super-board run --codex --high` | gpt-6-luna | gpt-6.3-astra | gpt-6.3-astra | gpt-6.3-astra |
+
+Claude runs use Claude Code's `haiku`, `sonnet` and `opus` names, so they follow new releases by themselves; the versions above need Claude Code 2.1.354 or later. Codex models are pinned in `scripts/super-board-lane.sh` and need a current Codex CLI.
 
 `/super-board run --codex=<model>` pins one model for every card and skips the router.
 
