@@ -72,13 +72,13 @@ change rules. Do not describe the settings above as protection against the owner
 Use these exact check names from the direct **cross-platform** branch/PR run:
 
 ```text
-safety (ubuntu-latest / py3.9)
-safety (ubuntu-latest / py3.12)
+safety (ubuntu-24.04 / py3.9)
+safety (ubuntu-24.04 / py3.12)
 safety (macos-latest / py3.9)
 safety (macos-latest / py3.12)
-smoke (ubuntu-latest / py3.9)
-smoke (ubuntu-latest / py3.10)
-smoke (ubuntu-latest / py3.12)
+smoke (ubuntu-24.04 / py3.9)
+smoke (ubuntu-24.04 / py3.10)
+smoke (ubuntu-24.04 / py3.12)
 smoke (macos-latest / py3.9)
 smoke (macos-latest / py3.10)
 smoke (macos-latest / py3.12)
