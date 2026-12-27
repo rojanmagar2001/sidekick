@@ -3,7 +3,7 @@
 Config schema and field notes: `config-schema.json`. Loaded by `SKILL.md` for `super-board onboard`.
 
 **Where it runs:** the current Claude Code session, in the user's folder. Not headless.
-Invoked as `/super-board onboard` (get.sh / install.sh) or `/super-board:super-board onboard`
+Invoked as `/super-board onboard` (get.sh / install.sh) or `/sidekick:sidekick onboard`
 (plugin install — skill names carry the plugin prefix).
 
 ## Host-visible skill checks
@@ -95,7 +95,7 @@ the question:
 ⏺ Bash(cat .claude/super-board/onboard-answers.json)
   ⎿  saved 2 Oct, 18:40 · stopped at Policies & permissions
 ⏺ 💾 Found your answers from last time:
-  ✓ GitHub: erictech        ✓ board: Ledgerly Roadmap
+  ✓ GitHub: rojanmagar2001        ✓ board: Ledgerly Roadmap
   ✓ base: staging           ✓ AGENTS.md: merged
   → stopped at 🛡️ Policies & permissions
 ```
@@ -118,8 +118,8 @@ the step-8 table, then "Onboard found an existing setup. What now?" [Keep all �
 
 ```json
 { "version": 2, "updated": "<iso>", "last_step": "policies",
-  "answers": { "github": {"login": "erictech", "remote": "github.com/erictech/my-app"},
-               "board": {"owner": "erictech", "number": 4, "title": "Ledgerly Roadmap", "reused": true},
+  "answers": { "github": {"login": "rojanmagar2001", "remote": "github.com/rojanmagar2001/my-app"},
+               "board": {"owner": "rojanmagar2001", "number": 4, "title": "Ledgerly Roadmap", "reused": true},
                "base_branch": "staging", "agents": "merged",
                "policies": {"merge_default": "auto", "protect_main": true, "allowed_envs": ["test", "staging"]},
                "permissions": "add", "collect": ["sentry", "github", "prs", "architecture", "linear"],

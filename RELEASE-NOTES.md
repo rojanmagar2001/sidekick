@@ -286,7 +286,7 @@ per file; failures still name the file. `install.sh` records an older install in
 > then without `--dry-run`, and check the columns, labels and card statuses before you run
 > onboard on the real board.
 
-1. Install over the old copy: `curl -fsSL https://raw.githubusercontent.com/EricTechPro/super-board/main/get.sh | bash`
+1. Install over the old copy: `curl -fsSL https://raw.githubusercontent.com/rojanmagar2001/sidekick/main/get.sh | bash`
    (or `./install.sh <project>`). It records the version you came from.
 2. Run `/super-board onboard`. Step 1 upgrades with no question and lists it under
    "Upgraded for you" (backup in `.claude/super-board/backup/<ts>/`):

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# super-board one-line installer.
+# sidekick one-line installer.
 #
 #   curl -fsSL https://raw.githubusercontent.com/rojanmagar2001/sidekick/main/get.sh | bash
 #   curl -fsSL https://raw.githubusercontent.com/rojanmagar2001/sidekick/main/get.sh | bash -s -- --protect-main
@@ -81,7 +81,7 @@ main() {
   [ -d "$target" ] || die "the target '$target' is not a folder. Create it first, or pass --target <an existing folder>." 64
   target="$(cd "$target" && pwd)"
 
-  say "🧩 super-board installer"
+  say "🧩 sidekick installer"
   say "   target: $target"
 
   # --- prerequisites ----------------------------------------------------
@@ -198,8 +198,8 @@ except Exception: print("")' 2>/dev/null || true)"
   # --- summary ----------------------------------------------------------
   say "🧠 helper skills: $helper_note"
   say "🔒 security-audit: $audit_note"
-  say "🎉 super-board $version is installed"
-  say "👉 next: open Claude Code here and run /super-board onboard"
+  say "🎉 sidekick $version is installed"
+  say "👉 next: open Claude Code here and run /sidekick onboard"
 }
 
 main "$@"

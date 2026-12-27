@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="docs/assets/logo.svg" width="88" height="88" alt="super-board kanban logo">
+<img src="docs/assets/logo.svg" width="88" height="88" alt="sidekick robot logo">
 
-<h1>super-board</h1>
+<h1>sidekick</h1>
 
 <p><strong>Add tasks, walk away, get merged PRs with proof.</strong></p>
 
 <p>Stop babysitting coding agents: cards you drop in Ready come back as tested, reviewed PRs.</p>
 
-<p>9 skills (5 you type, 4 the board runs) · 9 commands · 6 guard hooks</p>
+<p>10 skills (6 you type, 4 the board runs) · 9 commands · 6 guard hooks</p>
 
 <p>
 <img alt="Version" src="https://img.shields.io/badge/version-3.3.0-1f883d?style=flat-square">
@@ -16,15 +16,15 @@
 <img alt="License" src="https://img.shields.io/badge/license-MIT-0969da?style=flat-square">
 </p>
 
-<p><a href="https://erictechpro.github.io/super-board/"><strong>🌐 Live site: erictechpro.github.io/super-board</strong></a></p>
+<p><a href="https://rojanmagar2001.github.io/sidekick/"><strong>🌐 Live site: rojanmagar2001.github.io/sidekick</strong></a></p>
 
-<p>⭐ Star this repo if it helps · <a href="https://www.skool.com/erictech">Join the builders using this → weekly live calls, setup help</a> · <a href="https://youtu.be/aggJvNZxfKA">▶ Watch the walkthrough</a></p>
+<p>Based on <a href="https://github.com/EricTechPro/super-board">super-board</a> by Eric Tech.</p>
 
 <p><a href="#install">Install</a> · <a href="#quick-start">Quick start</a> · <a href="#how-it-works">How it works</a> · <a href="#skills">Skills</a> · <a href="#commands">Commands</a> · <a href="#guards--hooks">Guards</a></p>
 
 </div>
 
-<p align="center"><a href="https://erictechpro.github.io/super-board/skill-map/"><img src="docs/assets/skill-map.png" alt="The super-board skill map: open the interactive version" width="100%"></a></p>
+<p align="center"><a href="https://rojanmagar2001.github.io/sidekick/skill-map/"><img src="docs/assets/skill-map.png" alt="The sidekick skill map: open the interactive version" width="100%"></a></p>
 <p align="center"><sub>The skill map. Click it for the live version: zoom, pan, open any node.</sub></p>
 
 ## Install
@@ -45,11 +45,11 @@ Or as a Claude Code plugin:
 
 ```
 /plugin marketplace add rojanmagar2001/sidekick
-/plugin install super-board@super-board
+/plugin install sidekick@sidekick
 ```
 
 > [!NOTE]
-> The plugin ships the skills only. Run `/super-board:super-board onboard` and its 🔍 Checks step adds the guard hooks, scripts and workflows. Needs Claude Code, `gh`, `jq`, bash 3.2+ and Python 3.9+; the installer checks.
+> The plugin ships the skills only. Run `/sidekick:sidekick onboard` and its 🔍 Checks step adds the guard hooks, scripts and workflows. Needs Claude Code, `gh`, `jq`, bash 3.2+ and Python 3.9+; the installer checks.
 
 ### Security
 
@@ -81,7 +81,7 @@ curl -fsSL https://raw.githubusercontent.com/rojanmagar2001/sidekick/main/get.sh
 ### 2. Onboard
 
 ```
-/super-board onboard
+/sidekick onboard
 ```
 
 Checks · GitHub · Board · Branch · AGENTS.md · Policies · Bug sources · Review. <kbd>Enter</kbd> takes the recommended answer.
@@ -89,7 +89,7 @@ Checks · GitHub · Board · Branch · AGENTS.md · Policies · Bug sources · R
 ### 3. Run
 
 ```
-/super-board run my-app
+/sidekick run my-app
 ```
 
 Add cards to `Ready`. The board drains on its own.
@@ -98,18 +98,16 @@ Add cards to `Ready`. The board drains on its own.
 
 **Which path?** Clear idea, foggy idea or bugs: [the routing rule](docs/super-board/routing.md) says what to run, and when 1–5 tickets go to `/implement-spec` instead of the board.
 
-<p align="center"><a href="https://youtu.be/aggJvNZxfKA"><img src="https://i.ytimg.com/vi/aggJvNZxfKA/maxresdefault.jpg" alt="Watch I Built a Self-Improving Software Factory by Eric Tech on YouTube" width="100%"></a></p>
-<p align="center"><a href="https://youtu.be/aggJvNZxfKA"><strong>▶ Watch on YouTube: I Built a Self-Improving Software Factory</strong></a></p>
-
 ## Skills
 
-**9 skills (5 you type, 4 the board runs).** Uses [Matt Pocock skills](https://github.com/mattpocock/skills), ponytail, impeccable, humanizer, [Anthropic's security review](https://github.com/anthropics/claude-code-security-review) and [Cloudflare's security-audit](https://github.com/cloudflare/security-audit-skill).
+**10 skills (6 you type, 4 the board runs).** Uses [Matt Pocock skills](https://github.com/mattpocock/skills), ponytail, impeccable, humanizer, [Anthropic's security review](https://github.com/anthropics/claude-code-security-review) and [Cloudflare's security-audit](https://github.com/cloudflare/security-audit-skill).
 
 <!-- skills:start -->
-**You type — 5 skills**
+**You type — 6 skills**
 
 | Skill | What it does |
 |---|---|
+| [`/sidekick`](skills/sidekick/SKILL.md) | Front door: same verbs as /super-board, handed straight to it. |
 | [`/super-board`](skills/super-board/README.md) | Orchestrator: plans waves, runs Build → QA → Review, merges when green. |
 | [`/super-collect`](skills/super-collect/README.md) | Finds problems, verifies them, writes a findings doc for /to-spec and /to-tickets. |
 | [`/ui-refine-loop`](skills/ui-refine-loop/README.md) | Critique → refine loop that polishes one page or component. |
@@ -131,16 +129,18 @@ Each name links to that skill's README. Adding a skill? Write its `SKILL.md` and
 ## Commands
 
 ```
-/super-board onboard          # 8-step setup, resumes
-/super-board lint             # vague ACs?
-/super-board status           # read-only snapshot
-/super-board run <slug>       # drain the board
-/super-board stop             # stop workers
+/sidekick onboard             # 8-step setup, resumes
+/sidekick lint                # vague ACs?
+/sidekick status              # read-only snapshot
+/sidekick run <slug>          # drain the board
+/sidekick stop                # stop workers
 /super-collect [source]       # find problems → findings doc → /to-spec
 /ui-refine-loop <route>       # polish one page
 /visual [recap|plan|path]     # one HTML page
 /git-sync                     # commit, pull, push
 ```
+
+`/super-board` works too: it is the same command under its original name.
 
 Flags: `run --low|--high` · `run --codex[=<model>]` · `super-collect --since 30d`
 
@@ -180,7 +180,7 @@ Run inside Codex? plain `/super-board run` switches to the Codex ladder by itsel
 
 ## Writing standard
 
-Commits, tickets, PR bodies and comments all follow [one writing standard](https://erictechpro.github.io/super-board/writing-standard/), in the pack and in every project it is installed into.
+Commits, tickets, PR bodies and comments all follow [one writing standard](https://rojanmagar2001.github.io/sidekick/writing-standard/), in the pack and in every project it is installed into.
 
 <details>
 <summary><strong>Upgrading from 2.x</strong></summary>
@@ -195,23 +195,22 @@ Commits, tickets, PR bodies and comments all follow [one writing standard](https
 
 ## Credits
 
-MIT © Eric Tech ([LICENSE](LICENSE)). Built on [obra/superpowers](https://github.com/obra/superpowers), [mattpocock/skills](https://github.com/mattpocock/skills), [BuilderIO/skills](https://github.com/BuilderIO/skills) and [tt-a1i/archify](https://github.com/tt-a1i/archify). `pr-security-review` is ported from [anthropics/claude-code-security-review](https://github.com/anthropics/claude-code-security-review) (MIT © 2025 Anthropic, [notice](skills/pr-security-review/LICENSE)); `security-audit` is [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT © 2025-2026 Cloudflare, Inc.), installed from its own repo, not bundled.
+MIT ([LICENSE](LICENSE)). sidekick started from [super-board](https://github.com/EricTechPro/super-board), MIT © 2026 Eric Tech, which is built on [obra/superpowers](https://github.com/obra/superpowers), [mattpocock/skills](https://github.com/mattpocock/skills), [BuilderIO/skills](https://github.com/BuilderIO/skills) and [tt-a1i/archify](https://github.com/tt-a1i/archify). `pr-security-review` is ported from [anthropics/claude-code-security-review](https://github.com/anthropics/claude-code-security-review) (MIT © 2025 Anthropic, [notice](skills/pr-security-review/LICENSE)); `security-audit` is [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) (MIT © 2025-2026 Cloudflare, Inc.), installed from its own repo, not bundled.
 
 ---
 
 <p align="center">
-<a href="https://erictechpro.github.io/super-board/">Live site</a> ·
-<a href="https://erictechpro.github.io/super-board/skill-map/">Skill map</a> ·
-<a href="https://erictechpro.github.io/super-board/writing-standard/">Writing standard</a> ·
-<a href="https://erictechpro.github.io/super-board/onboarding/">Setup simulator</a> ·
-<a href="https://erictechpro.github.io/super-board/impeccable/">Impeccable map</a> ·
-<a href="https://erictechpro.github.io/super-board/pstack/">pstack map</a> ·
-<a href="https://erictechpro.github.io/super-board/security-audit/">Security audit map</a> ·
+<a href="https://rojanmagar2001.github.io/sidekick/">Live site</a> ·
+<a href="https://rojanmagar2001.github.io/sidekick/skill-map/">Skill map</a> ·
+<a href="https://rojanmagar2001.github.io/sidekick/writing-standard/">Writing standard</a> ·
+<a href="https://rojanmagar2001.github.io/sidekick/onboarding/">Setup simulator</a> ·
+<a href="https://rojanmagar2001.github.io/sidekick/impeccable/">Impeccable map</a> ·
+<a href="https://rojanmagar2001.github.io/sidekick/pstack/">pstack map</a> ·
+<a href="https://rojanmagar2001.github.io/sidekick/security-audit/">Security audit map</a> ·
 <a href="RELEASE-NOTES.md">Release notes</a> ·
-<a href="RELEASING.md">Release checks</a> ·
-<a href="https://youtu.be/nX_bGyIOFM4">YouTube walkthrough</a>
+<a href="RELEASING.md">Release checks</a>
 </p>
-<p align="center"><sub>Made by Eric Tech</sub></p>
+<p align="center"><sub>Based on <a href="https://github.com/EricTechPro/super-board">super-board</a> by Eric Tech</sub></p>
 
 ### Worker skill availability
 

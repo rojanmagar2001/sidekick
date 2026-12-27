@@ -36,7 +36,7 @@ bash -n "$GET" || fail "get.sh has a syntax error"
 # 1 — default install into --target: pack lands, hooks wired, helper skills called.
 T="$WORK/t1"; mkdir -p "$T"; : > "$NPX_LOG"
 out=$(bash "$GET" --target "$T" 2>&1) || fail "default install exited non-zero: $out"
-for s in super-board super-build super-qa super-review super-collect visual git-sync ui-refine-loop pr-security-review; do
+for s in sidekick super-board super-build super-qa super-review super-collect visual git-sync ui-refine-loop pr-security-review; do
   [ -f "$T/.claude/skills/$s/SKILL.md" ] || fail "skill $s not installed"
 done
 [ -x "$T/.claude/bin/super-board-run.sh" ] || fail "dispatcher script not installed"
@@ -45,8 +45,8 @@ done
 grep -q 'add mattpocock/skills' "$NPX_LOG" || fail "helper skills step not called (npx log: $(cat "$NPX_LOG"))"
 grep -q 'add cloudflare/security-audit-skill --skill security-audit -a claude-code -y' "$NPX_LOG" \
   || fail "security-audit step not called (npx log: $(cat "$NPX_LOG"))"
-echo "$out" | grep -q '/super-board onboard' || fail "summary is missing the next step"
-n=$(printf '%s\n' "$out" | grep -c '/super-board onboard' || true)
+echo "$out" | grep -q '/sidekick onboard' || fail "summary is missing the next step"
+n=$(printf '%s\n' "$out" | grep -c '/sidekick onboard' || true)
 [ "$n" -eq 1 ] || fail "the next step should be printed once, got $n times: $out"
 
 # 2 — flags pass through to install.sh, positional target works from piped stdin.

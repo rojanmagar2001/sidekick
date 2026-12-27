@@ -52,7 +52,7 @@ def test_stamp_writes_version_into_every_placeholder():
             assert ">dev</span>" not in text, f"{page} still shows dev after stamping"
             assert f">{VERSION}</span>" in text or f">v{VERSION}</span>" in text, page
         onboarding = (site / "p1.html").read_text(encoding="utf-8")
-        assert f"super-board@<span data-sb-version=\"v\">v{VERSION}</span>" in onboarding
+        assert f"sidekick@<span data-sb-version=\"v\">v{VERSION}</span>" in onboarding
 
 
 def test_stamp_refuses_a_malformed_version():
