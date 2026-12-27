@@ -38,13 +38,13 @@ Before you start:
 In your project folder:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/EricTechPro/super-board/main/get.sh | bash
+curl -fsSL https://raw.githubusercontent.com/rojanmagar2001/sidekick/main/get.sh | bash
 ```
 
 Or as a Claude Code plugin:
 
 ```
-/plugin marketplace add EricTechPro/super-board
+/plugin marketplace add rojanmagar2001/sidekick
 /plugin install super-board@super-board
 ```
 
@@ -75,7 +75,7 @@ canonical skill files; the package bundles no private skill. See
 ### 1. Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/EricTechPro/super-board/main/get.sh | bash
+curl -fsSL https://raw.githubusercontent.com/rojanmagar2001/sidekick/main/get.sh | bash
 ```
 
 ### 2. Onboard
